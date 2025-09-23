@@ -1,0 +1,9 @@
+{
+    "landing": {
+        "welcome": "欢迎"
+    },
+    "counter": {
+        "decrement": "减少",
+        "increment": "增加"
+    }
+}
