@@ -5,8 +5,8 @@ import "./globals.css";
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 
 
-import { Inter } from 'next/font/google';
-Inter({ subsets: ['latin'] });
+// import { Inter } from 'next/font/google';
+// Inter({ subsets: ['latin'] });
 
 import { NextIntlClientProvider } from 'next-intl';
 

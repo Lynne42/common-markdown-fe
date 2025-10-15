@@ -1,0 +1,51 @@
+# [.mdx文件](https://nextjs.org/docs/app/guides/mdx)
+
+.mdx 文件是 Markdown 和 JSX 的结合，可以用来编写 React 组件。
+
+## 安装依赖
+```bash
+npm install @next/mdx @mdx-js/loader @mdx-js/react @types/mdx
+```
+
+## 配置 next.config.js
+```js
+import createMDX from '@next/mdx'
+// next.config.js
+const withMDX = require('@next/mdx')({
+  extension: /\.mdx?$/
+})
+
+module.exports = withMDX({
+  // your base config
+  pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx']
+})
+```
+## 1. 配置mdx组件全局状态
+与/app/page.tsx文件同级， 建立mdx-components.tsx文件
+```js
+import type { MDXComponents } from 'mdx/types'
+ 
+export function useMDXComponents(components: MDXComponents): MDXComponents {
+  return {
+    ...components,
+  }
+}
+```
+## 2. 编写.mdx文件
+
+## 3. 创建MarkdownWrapper组件
+**因为mdx组件只能在客户端渲染**， 单独定义一个客户端组件来包裹mdx组件
+在Wrapper组件中引入mdx组件
+```tsx
+'use client';
+
+import MarkdownX from './markdownx.mdx';
+
+export default function MarkdownWrapper() {
+  return (
+    <div className="markdown-body">
+      <MarkdownX />
+    </div>
+  );
+}
+```
